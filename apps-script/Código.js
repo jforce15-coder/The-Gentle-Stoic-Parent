@@ -315,7 +315,7 @@ const ACTIONS = {
     const r = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
       method: 'post', contentType: 'application/json', muteHttpExceptions: true,
       headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01' },
-      payload: JSON.stringify(Object.assign({ model: PropertiesService.getScriptProperties().getProperty('ANTHROPIC_MODEL') || 'claude-sonnet-4-5', max_tokens: Math.min(Number(p.max_tokens) || 900, 2000), messages: [{ role: 'user', content: String(p.prompt || '') }] }, p.system ? { system: String(p.system) } : {})),
+      payload: JSON.stringify(Object.assign({ model: PropertiesService.getScriptProperties().getProperty('ANTHROPIC_MODEL') || 'claude-sonnet-5-5', max_tokens: Math.min(Number(p.max_tokens) || 900, 2000), messages: [{ role: 'user', content: String(p.prompt || '') }] }, p.system ? { system: String(p.system) } : {})),
     });
     const j = JSON.parse(r.getContentText());
     if (j.error) throw new Error(j.error.message);
